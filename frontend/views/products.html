@@ -8,7 +8,7 @@
 
     <div class="fs-1 fs-md-4 fs-lg-3 text-center" id="best">
       <p class="sameSubTexts">
-        We offer only the best 3 products to improve your training. Before
+        We offer only the best products to improve your training. Before
         usage, contact an
         <a
           href="https://www.vhi.ie/members/directory-of-consultants"
@@ -20,58 +20,14 @@
     </div>
 
     <section id="productCards">
-      <div class="container my-5" style="display: flex">
-        <div class="row justify-content-center gy-4">
-          <div class="col-12 col-md-4">
-            <div class="card h-100 text-center text-black" class="productCards">
-              <div class="card-body">
-                <h3 class="card-title"><b>Whey Protein</b></h3>
-                <img
-                  class="product-image"
-                  src="assets/photos/Whey protein.webp"
-                  alt="Whey Powder Protein Product Picture"
-                />
-
-                <a href="#/whey" class="productsButtons">View More</a>
-                <a href="#/cart" class="productsButtons">Buy</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-4">
-            <div class="card h-100 text-center text-black">
-              <div class="card-body">
-                <h3 class="card-title"><b>Creatine</b></h3>
-
-                <img
-                  class="product-image"
-                  src="assets/photos/creatin.png"
-                  alt="Creatine Powder Protein Product Picture"
-                />
-
-                <a href="#/creatine" class="productsButtons">View More</a>
-                <a href="#/cart" class="productsButtons">Buy</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-4">
-            <div class="card h-100 text-center text-black">
-              <div class="card-body">
-                <h3 class="card-title"><b>Omega 3</b></h3>
-
-                <img
-                  class="product-image"
-                  src="assets/photos/omega 3.webp"
-                  alt="Omega 3 Pills Product Picture"
-                />
-
-                <a href="#/omega3" class="productsButtons">View More</a>
-                <a href="#/cart" class="productsButtons">Buy</a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="d-flex justify-content-center mt-4">
+        <select id="category-filter" class="form-select" style="max-width: 320px">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <p id="product-count" class="sameSubTexts mt-3"></p>
+      <div class="container my-4">
+        <div class="row justify-content-center gy-4" id="product-list"></div>
       </div>
     </section>
     <section id="faqAccordion" class="mt-5">

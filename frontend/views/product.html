@@ -1,0 +1,27 @@
+<div class="background-image">
+  <div class="container text-center ps-3 pe-3">
+    <h1 class="shadow" style="padding-top: 100px" id="product-name"></h1>
+
+    <hr class="divider" />
+
+    <div class="card mx-auto text-black" style="max-width: 700px">
+      <div class="card-body d-flex flex-column align-items-center">
+        <img id="product-image" class="product-image mb-3" src="" alt="" />
+        <p id="product-description" class="fs-5"></p>
+        <p><b>Categories:</b> <span id="product-categories">-</span></p>
+        <h3><b id="product-price"></b></h3>
+        <p id="product-stock"></p>
+
+        <div class="d-flex align-items-center gap-2 mt-2">
+          <label for="product-quantity" class="form-label mb-0">Quantity:</label>
+          <input type="number" id="product-quantity" class="form-control" min="1" value="1" style="width: 90px" />
+        </div>
+
+        <div class="mt-3">
+          <button type="button" id="product-add-cart" class="productsButtons">Add to cart</button>
+          <a href="#/products" class="productsButtons d-inline-block">Back to products</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,4 +1,39 @@
 <div class="background-image">
+  <h1 class="shadow" style="padding-top: 100px">Hi, <span id="profile-greeting"></span>!</h1>
+
+  <hr class="divider" />
+
+  <section id="profileStats">
+    <div class="container">
+      <div class="row justify-content-center gy-3 text-center">
+        <div class="col-12 col-md-4">
+          <div class="card h-100 text-black">
+            <div class="card-body">
+              <h5>Orders</h5>
+              <p class="fs-2 fw-bold mb-0" id="stat-orders">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100 text-black">
+            <div class="card-body">
+              <h5>Total spent</h5>
+              <p class="fs-2 fw-bold mb-0" id="stat-spent">0.00$</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100 text-black">
+            <div class="card-body">
+              <h5>Last order</h5>
+              <p class="fs-4 fw-bold mb-0" id="stat-last">-</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="profileInformation">
     <div class="container my-5">
       <div class="card mx-auto" style="max-width: 600px; border-color: maroon">
@@ -6,34 +41,42 @@
           <h3>MY PROFILE</h3>
         </div>
         <div class="card-body">
-          <form id="profileForm">
+          <form id="profileForm" novalidate>
             <div class="mb-3">
               <label for="profileName" class="form-label">Name:</label>
-              <input type="text" class="form-control" id="profileName" value="Tarik Korman" />
+              <input type="text" class="form-control" id="profileName" name="name" />
             </div>
 
             <div class="mb-3">
               <label for="profileUsername" class="form-label">Username:</label>
-              <input type="text" class="form-control" id="profileUsername" value="tarikk" />
+              <input type="text" class="form-control" id="profileUsername" name="username" />
             </div>
 
             <div class="mb-3">
               <label for="profileEmail" class="form-label">Email:</label>
-              <input type="email" class="form-control" id="profileEmail" value="tarik@gymclub.ba" />
+              <input type="email" class="form-control" id="profileEmail" name="email" />
             </div>
 
             <div class="mb-3">
               <label for="profilePhone" class="form-label">Phone Number:</label>
-              <input type="text" class="form-control" id="profilePhone" value="060000000" />
+              <input type="text" class="form-control" id="profilePhone" name="phone_number" />
             </div>
 
             <div class="mb-3">
               <label for="profileBirthDate" class="form-label">Date of Birth:</label>
-              <input type="date" class="form-control" id="profileBirthDate" value="2000-01-01" />
+              <input type="date" class="form-control" id="profileBirthDate" name="date_of_birth" />
             </div>
 
+            <div class="mb-3">
+              <label for="profilePassword" class="form-label">New Password:</label>
+              <input type="password" class="form-control" id="profilePassword" name="password" />
+              <div class="form-text">Leave empty to keep your current password.</div>
+            </div>
+
+            <div id="profile-form-error" class="alert alert-danger d-none"></div>
+
             <button
-              type="button"
+              type="submit"
               class="btn btn-primary w-100 d-flex justify-content-center align-items-center"
               id="submitBtn"
             >
@@ -52,31 +95,43 @@
   <section id="orderHistory">
     <div class="container" style="z-index: 3">
       <div class="cart-container">
-        <table class="cart-table">
+        <table id="orders-table" class="cart-table">
           <thead>
             <tr class="customHeader">
               <th style="width: 15%">Order #</th>
-              <th style="width: 25%">Date</th>
-              <th style="width: 40%">Products</th>
-              <th style="width: 20%">Total Amount</th>
+              <th style="width: 30%">Date</th>
+              <th style="width: 25%">Total Amount</th>
+              <th style="width: 30%">Products</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>1001</td>
-              <td>2026-10-12</td>
-              <td>WHEY PROTEIN x1, CREATINE x1</td>
-              <td>70$</td>
-            </tr>
-            <tr>
-              <td>1002</td>
-              <td>2026-10-25</td>
-              <td>OMEGA 3 x2</td>
-              <td>30$</td>
-            </tr>
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
     </div>
   </section>
+
+  <div class="modal fade" id="order-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-black">
+        <div class="modal-header">
+          <h5 class="modal-title" id="order-modal-title"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="order-modal-products"></tbody>
+          </table>
+          <p class="fw-bold text-end mb-0" id="order-modal-total"></p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

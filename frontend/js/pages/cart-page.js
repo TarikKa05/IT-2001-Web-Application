@@ -1,214 +1,111 @@
-const cartState = {
+const CartPage = {
   products: [],
-};
 
-const DEFAULT_STOCK_LIMIT = 10;
+  init: function () {
+    Utils.hideError("#cart-error");
+    CartPage.load();
 
-function setStockMessage(message = "") {
-  const stockMessage = document.getElementById("stockMessage");
-  if (!stockMessage) return;
-  stockMessage.textContent = message;
-}
+    $("#cart-table")
+      .off("click")
+      .on("click", ".qty-btn", function () {
+        CartPage.changeQuantity($(this).data("id"), Number($(this).data("change")));
+      })
+      .on("click", ".btn-remove", function () {
+        Cart.set($(this).data("id"), 0);
+        CartPage.render();
+      });
 
-function renderCartTable() {
-  const tbody = document.querySelector("#productTable tbody");
-  if (!tbody) return;
+    $("#place-order")
+      .off("click")
+      .on("click", function () {
+        CartPage.placeOrder();
+      });
+  },
 
-  if (!Array.isArray(cartState.products) || cartState.products.length === 0) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="6" class="text-center py-4">Cart is empty.</td>
-      </tr>
-    `;
-    return;
-  }
+  load: function () {
+    RestClient.get("products", function (products) {
+      CartPage.products = products;
+      CartPage.render();
+    });
+  },
 
-  const rows = cartState.products
-    .map((product = {}, index) => {
-      const quantity = Number(product.quantity) || 0;
-      const price = Number(product.price) || 0;
-      const stock = Number.isFinite(product.stock) ? product.stock : 0;
-      const totalPrice = quantity * price;
-      return `
-        <tr id="product-${index}">
-          <td>${product.name ?? "Unnamed product"}</td>
+  lines: function () {
+    const items = Cart.items();
+    return CartPage.products
+      .filter((p) => items[p.id])
+      .map((p) => ({ product: p, quantity: items[p.id] }));
+  },
+
+  render: function () {
+    const lines = CartPage.lines();
+    const tbody = $("#cart-table tbody");
+
+    if (lines.length === 0) {
+      tbody.html('<tr><td colspan="6" class="text-center py-4">Your cart is empty. <a href="#/products">Browse products</a></td></tr>');
+      $("#cart-total").text("");
+      $("#place-order").prop("disabled", true);
+      return;
+    }
+
+    tbody.html(
+      lines
+        .map(
+          (line) => `
+        <tr>
+          <td>${Utils.escape(line.product.name)}</td>
           <td>
             <div class="quantity-controls">
-              <button
-                type="button"
-                class="qty-btn decrease"
-                data-qty-change="down"
-                data-index="${index}"
-                aria-label="Decrease quantity"
-              >&minus;</button>
-              <span id="quantity-display-${index}" class="quantity-value">${quantity}</span>
-              <button
-                type="button"
-                class="qty-btn increase"
-                data-qty-change="up"
-                data-index="${index}"
-                aria-label="Increase quantity"
-              >+</button>
+              <button type="button" class="qty-btn" data-id="${line.product.id}" data-change="-1">&minus;</button>
+              <span class="quantity-value">${line.quantity}</span>
+              <button type="button" class="qty-btn" data-id="${line.product.id}" data-change="1">+</button>
             </div>
           </td>
-          <td>${stock}</td>
-          <td>${price}$</td>
-          <td id="total-price-${index}">${totalPrice}$</td>
-          <td>
-            <button class="btn btn-sm btn-danger btn-sm-custom" onclick="resetProduct(${index})">Reset</button>
-          </td>
-        </tr>
-      `;
-    })
-    .join("");
+          <td>${line.product.stock_quantity}</td>
+          <td>${Utils.money(line.product.price)}</td>
+          <td>${Utils.money(line.product.price * line.quantity)}</td>
+          <td><button type="button" class="btn btn-sm btn-danger btn-remove" data-id="${line.product.id}">Remove</button></td>
+        </tr>`,
+        )
+        .join(""),
+    );
 
-  tbody.innerHTML = rows;
-}
+    const total = lines.reduce((sum, line) => sum + line.product.price * line.quantity, 0);
+    $("#cart-total").text("Total: " + Utils.money(total));
+    $("#place-order").prop("disabled", false);
+  },
 
-
-async function loadCartProducts() {
-  try {
-    const res = await fetch("assets/cart.json", { cache: "no-store" });
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-
-    const data = await res.json();
-    cartState.products = Array.isArray(data)
-      ? data.map((item = {}) => {
-          const parsedStock = Number(item.stock);
-          const stock = Number.isFinite(parsedStock) && parsedStock > 0 ? parsedStock : DEFAULT_STOCK_LIMIT;
-          const parsedQuantity = Number(item.quantity);
-          return {
-            ...item,
-            price: Number(item.price) || 0,
-            quantity: Number.isFinite(parsedQuantity) ? Math.max(0, Math.min(stock, parsedQuantity)) : 0,
-            stock,
-          };
-        })
-      : [];
-    renderCartTable();
-  } catch (error) {
-    console.error("Failed to load cart items:", error);
-    const tbody = document.querySelector("#productTable tbody");
-    if (tbody) {
-      tbody.innerHTML = `
-        <tr>
-          <td colspan="6" class="text-center text-danger py-4">
-            Unable to load cart data.<br/>
-            <small>${error.message}</small>
-          </td>
-        </tr>
-      `;
+  changeQuantity: function (id, change) {
+    const product = CartPage.products.find((p) => Number(p.id) === Number(id));
+    const quantity = (Cart.items()[id] || 0) + change;
+    if (product && quantity > Number(product.stock_quantity)) {
+      toastr.warning("Only " + product.stock_quantity + " piece(s) of " + product.name + " in stock.");
+      return;
     }
-  }
-}
+    Cart.set(id, quantity);
+    CartPage.render();
+  },
 
+  placeOrder: function () {
+    Utils.hideError("#cart-error");
+    const items = CartPage.lines().map((line) => ({
+      product_id: line.product.id,
+      quantity: line.quantity,
+    }));
 
-function adjustQuantity(index, delta) {
-  if (!Number.isInteger(index) || !cartState.products[index]) return;
-
-  const product = cartState.products[index];
-  const currentQuantity = Number(product.quantity) || 0;
-  const stock = Number.isFinite(product.stock) ? product.stock : 0;
-
-  if (delta > 0 && currentQuantity >= stock) {
-    const stockText = stock === 0 ? "This item is currently out of stock." : `Only ${stock} item${stock === 1 ? "" : "s"} available in stock.`;
-    setStockMessage(stockText);
-    return;
-  }
-
-  const nextQuantity = Math.max(0, Math.min(stock, currentQuantity + delta));
-  if (nextQuantity === currentQuantity) return;
-
-  product.quantity = nextQuantity;
-  setStockMessage("");
-  const paymentMessage = document.getElementById("paymentMessage");
-  if (paymentMessage) {
-    paymentMessage.textContent = "";
-    paymentMessage.classList.remove("payment-message--visible");
-  }
-  renderCartTable();
-  updateDisplayedTotalIfPresent();
-}
-
-
-function handleTotalCalculation() {
-  const total = cartState.products.reduce((sum, product = {}) => {
-    const quantity = Number(product.quantity) || 0;
-    const price = Number(product.price) || 0;
-    return sum + quantity * price;
-  }, 0);
-
-  const totalAmount = document.getElementById("totalAmount");
-
-  const paymentMessage = document.getElementById("paymentMessage");
-  if (paymentMessage) {
-    if (total > 0) {
-      paymentMessage.textContent = `Payment of $${total} processed successfully! You will receive an email with the details shortly.`;
-      paymentMessage.classList.add("payment-message--visible");
-    } else {
-      paymentMessage.textContent =
-        "Add items to your cart before proceeding to payment.";
-      paymentMessage.classList.add("payment-message--visible");
-    }
-  }
-}
-
-function updateDisplayedTotalIfPresent() {
-  const totalAmount = document.getElementById("totalAmount");
-  if (!totalAmount || totalAmount.textContent.trim() === "") return;
-
-  const updatedTotal = cartState.products.reduce((sum, item = {}) => {
-    const qty = Number(item.quantity) || 0;
-    const itemPrice = Number(item.price) || 0;
-    return sum + qty * itemPrice;
-  }, 0);
-
-  totalAmount.textContent = `Total Amount: $${updatedTotal}`;
-}
-
-function resetProduct(index) {
-  if (!cartState.products[index]) return;
-  cartState.products[index].quantity = 0;
-  setStockMessage("");
-  const paymentMessage = document.getElementById("paymentMessage");
-  if (paymentMessage) {
-    paymentMessage.textContent = "";
-    paymentMessage.classList.remove("payment-message--visible");
-  }
-  renderCartTable();
-  updateDisplayedTotalIfPresent();
-}
-
-
-function initCartView() {
-  const cartTable = document.getElementById("productTable");
-  if (!cartTable || cartTable.dataset.cartInitialized === "true") return;
-
-  cartTable.dataset.cartInitialized = "true";
-
-  loadCartProducts();
-
-  const totalButton = document.getElementById("calculateTotal");
-  if (totalButton) {
-    totalButton.addEventListener("click", handleTotalCalculation);
-  }
-
-  cartTable.addEventListener("click", (event) => {
-    const control = event.target.closest("[data-qty-change]");
-    if (!control) return;
-
-    event.preventDefault();
-
-    const index = Number.parseInt(control.dataset.index, 10);
-    if (!Number.isInteger(index)) return;
-
-    const delta = control.dataset.qtyChange === "up" ? 1 : -1;
-    adjustQuantity(index, delta);
-  });
-
-  window.resetProduct = resetProduct;
-}
-
-const CartPage = {
-  init: initCartView,
+    $("#place-order").prop("disabled", true);
+    RestClient.post(
+      "orders/place",
+      { items: items },
+      function (order) {
+        Cart.clear();
+        toastr.success("Order #" + order.id + " placed. Total: " + Utils.money(order.total_amount));
+        window.location.hash = "#/profile";
+      },
+      function (message) {
+        Utils.showError("#cart-error", message);
+        $("#place-order").prop("disabled", false);
+        CartPage.load();
+      },
+    );
+  },
 };

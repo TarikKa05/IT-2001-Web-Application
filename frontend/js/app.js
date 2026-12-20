@@ -2,10 +2,13 @@
   "/landing": LandingPage,
   "/signin": SigninPage,
   "/signup": SignupPage,
+  "/products": ProductsPage,
+  "/product": ProductPage,
   "/cart": CartPage,
+  "/profile": ProfilePage,
 };
 
-const LOGIN_REQUIRED = ["/products", "/whey", "/creatine", "/omega3", "/cart", "/profile"];
+const LOGIN_REQUIRED = ["/products", "/product", "/cart", "/profile"];
 const ADMIN_ONLY = [];
 const GUEST_ONLY = ["/signin", "/signup"];
 
@@ -39,6 +42,7 @@ const App = {
       .removeClass("role-guest role-customer role-admin")
       .addClass(user ? "role-" + user.role : "role-guest");
     $("#nav-user-email").text(user ? user.email : "");
+    Cart.updateBadge();
   },
 };
 

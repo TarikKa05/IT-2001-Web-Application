@@ -1,9 +1,7 @@
 const routes = {
   "/landing": "views/landing.html",
   "/products": "views/products.html",
-  "/creatine": "views/creatine.html",
-  "/omega3": "views/omega3.html",
-  "/whey": "views/whey.html",
+  "/product": "views/product.html",
   "/cart": "views/cart.html",
   "/signup": "views/signup.html",
   "/signin": "views/signin.html",
@@ -39,7 +37,7 @@ async function loadView(route) {
 }
 
 function handleRoute() {
-  const hash = window.location.hash.replace("#", "");
+  const hash = window.location.hash.replace("#", "").split("?")[0];
   const route = hash || "/landing";
   if (!App.canOpen(route)) return;
   loadView(route);
