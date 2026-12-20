@@ -11,6 +11,8 @@ require_once __DIR__ . '/rest/services/WeatherService.php';
 require_once __DIR__ . '/rest/services/AuthService.php';
 
 require_once __DIR__ . '/middleware/AuthMiddleware.php';
+require_once __DIR__ . '/middleware/RoleMiddleware.php';
+require_once __DIR__ . '/utils/Roles.php';
 
 Flight::register('user_service', 'UserService');
 Flight::register('category_service', 'CategoryService');

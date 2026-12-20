@@ -38,7 +38,8 @@ class ProductPaths
         responses: [
             new OA\Response(response: 201, description: 'The new product', content: new OA\JsonContent(ref: '#/components/schemas/Product')),
             new OA\Response(response: 400, description: 'Invalid data or the name already exists', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
+            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 403, description: 'Admins only', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
     public function postProducts() {}
@@ -55,6 +56,7 @@ class ProductPaths
             new OA\Response(response: 200, description: 'The updated product', content: new OA\JsonContent(ref: '#/components/schemas/Product')),
             new OA\Response(response: 400, description: 'Invalid data or the name already exists', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 403, description: 'Admins only', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 404, description: 'Product not found', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
@@ -71,6 +73,7 @@ class ProductPaths
             new OA\Response(response: 200, description: 'Product deleted', content: new OA\JsonContent(ref: '#/components/schemas/Message')),
             new OA\Response(response: 400, description: 'The product is part of an order', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 403, description: 'Admins only', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 404, description: 'Product not found', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]

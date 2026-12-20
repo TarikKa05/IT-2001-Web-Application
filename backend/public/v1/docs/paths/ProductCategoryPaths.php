@@ -38,7 +38,8 @@ class ProductCategoryPaths
         responses: [
             new OA\Response(response: 201, description: 'The new link', content: new OA\JsonContent(ref: '#/components/schemas/ProductCategory')),
             new OA\Response(response: 400, description: 'The product or category does not exist, or the product is already in the category', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
+            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 403, description: 'Admins only', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
     public function postProductCategories() {}
@@ -55,6 +56,7 @@ class ProductCategoryPaths
             new OA\Response(response: 200, description: 'The updated link', content: new OA\JsonContent(ref: '#/components/schemas/ProductCategory')),
             new OA\Response(response: 400, description: 'The product or category does not exist, or the product is already in the category', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 403, description: 'Admins only', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 404, description: 'Product category not found', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
@@ -70,6 +72,7 @@ class ProductCategoryPaths
         responses: [
             new OA\Response(response: 200, description: 'Product category deleted', content: new OA\JsonContent(ref: '#/components/schemas/Message')),
             new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 403, description: 'Admins only', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 404, description: 'Product category not found', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]

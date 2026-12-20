@@ -52,24 +52,38 @@ class OrderService extends BaseService
         }
     }
 
-    public function get_by_user($user_id)
+    public function get_for_user($current_user, $user_id = null)
+    {
+        if ($current_user['role'] !== Roles::ADMIN) {
+            return $this->dao->get_by_user($current_user['id']);
+        }
+        return $user_id ? $this->get_by_user($user_id) : $this->dao->get_all();
+    }
+
+    public function get_by_user($user_id, $current_user = null)
     {
         Validator::integer($user_id, 'user_id', 1);
         if (!$this->user_dao->get_by_id($user_id)) {
             throw new NotFoundException("User not found.");
         }
+        $this->check_owner(['user_id' => $user_id], $current_user);
         return $this->dao->get_by_user($user_id);
     }
 
-    public function get_with_products($id)
+    public function get_with_products($id, $current_user = null)
     {
         $order = $this->get_by_id($id);
+        $this->check_owner($order, $current_user);
         $order['products'] = $this->order_product_dao->get_by_order($id);
         return $order;
     }
 
-    public function place_order($user_id, $items)
+    public function place_order($user_id, $items, $current_user = null)
     {
+        if ($current_user !== null && $current_user['role'] !== Roles::ADMIN) {
+            $user_id = $current_user['id'];
+        }
+
         Validator::integer($user_id, 'user_id', 1);
         if (!$this->user_dao->get_by_id($user_id)) {
             throw new ValidationException("The selected user does not exist.");
