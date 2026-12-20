@@ -22,7 +22,15 @@ class ProductService extends BaseService
 
     public function add($product)
     {
-        return parent::add($this->normalize($product));
+        $product = $this->normalize($product);
+
+        $existing = isset($product['name']) ? $this->dao->get_by_name($product['name']) : null;
+        if ($existing && (int) $existing['is_available'] === 0) {
+            $product['is_available'] = 1;
+            return parent::update($product, $existing['id']);
+        }
+
+        return parent::add($product);
     }
 
     public function update($product, $id)
@@ -34,14 +42,15 @@ class ProductService extends BaseService
     {
         $this->get_by_id($id);
         $orders = $this->order_product_dao->count_by_product($id);
-        if ($orders > 0) {
-            throw new ValidationException("This product is part of $orders order(s) and cannot be deleted. Set is_available to 0 instead.");
-        }
 
         $this->dao->begin_transaction();
         try {
             $this->product_category_dao->delete_by_product($id);
-            $this->dao->delete($id);
+            if ($orders > 0) {
+                $this->dao->update(['is_available' => 0], $id);
+            } else {
+                $this->dao->delete($id);
+            }
             $this->dao->commit();
         } catch (Throwable $e) {
             $this->dao->rollback();

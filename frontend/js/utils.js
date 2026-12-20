@@ -28,17 +28,27 @@ const Utils = {
   },
 
   productImage: function (name) {
-    const images = {
-      "WHEY PROTEIN": "Whey protein.webp",
-      CREATINE: "creatin.png",
-      "OMEGA 3": "omega 3.webp",
-    };
-    return "assets/photos/" + (images[String(name).toUpperCase()] || "protein.png");
+    const value = String(name).toUpperCase();
+    const images = [
+      ["CREATIN", "creatin.png"],
+      ["OMEGA", "omega 3.webp"],
+      ["WHEY", "Whey protein.webp"],
+      ["PROTEIN", "Whey protein.webp"],
+    ];
+    const match = images.find(([word]) => value.includes(word));
+    return "assets/photos/" + (match ? match[1] : "protein.png");
   },
 
   hashParam: function (name) {
     const query = window.location.hash.split("?")[1] || "";
     return new URLSearchParams(query).get(name);
+  },
+
+  moveModalsToBody: function (ids) {
+    ids.forEach(function (id) {
+      $("body > #" + id).remove();
+      $("#" + id).appendTo("body");
+    });
   },
 
   date: function (value) {

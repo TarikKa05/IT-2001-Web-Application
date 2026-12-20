@@ -13,7 +13,7 @@ const SigninPage = {
             Auth.saveToken(response.token);
             App.updateRole();
             toastr.success("Welcome back, " + response.user.name + "!");
-            window.location.hash = "#/products";
+            window.location.hash = Auth.isAdmin() ? "#/admin" : "#/products";
           },
           function (message) {
             Utils.showError("#signin-form-error", message);

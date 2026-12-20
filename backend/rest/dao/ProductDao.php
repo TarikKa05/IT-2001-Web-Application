@@ -8,6 +8,11 @@ class ProductDao extends BaseDao
         parent::__construct('products', ['name', 'description', 'price', 'stock_quantity', 'is_available']);
     }
 
+    public function get_all()
+    {
+        return $this->query("SELECT * FROM products WHERE is_available = 1 ORDER BY id");
+    }
+
     public function get_by_name($name)
     {
         return $this->query_unique("SELECT * FROM products WHERE name = :name", ['name' => $name]);
@@ -19,7 +24,7 @@ class ProductDao extends BaseDao
             "SELECT p.*
              FROM products p
              JOIN product_categories pc ON pc.product_id = p.id
-             WHERE pc.category_id = :category_id
+             WHERE pc.category_id = :category_id AND p.is_available = 1
              ORDER BY p.id",
             ['category_id' => $category_id]
         );

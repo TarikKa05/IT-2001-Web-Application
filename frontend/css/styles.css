@@ -1361,3 +1361,18 @@ body.role-admin .guest-only {
   color: #fff;
   font-weight: 600;
 }
+
+.admin-tabs .nav-link {
+  color: #fff;
+  font-weight: 600;
+}
+
+.admin-tabs .nav-link.active {
+  color: maroon;
+}
+
+.admin-panel {
+  background-color: #fff;
+  padding: 1.25rem;
+  border-radius: 0 0 10px 10px;
+}

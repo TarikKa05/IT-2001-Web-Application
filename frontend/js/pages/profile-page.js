@@ -1,5 +1,6 @@
 const ProfilePage = {
   init: function () {
+    Utils.moveModalsToBody(["order-modal"]);
     Utils.hideError("#profile-form-error");
     ProfilePage.loadProfile();
     ProfilePage.loadOrders();

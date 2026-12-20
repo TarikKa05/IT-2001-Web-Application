@@ -1,0 +1,150 @@
+<div class="background-image">
+  <h1 class="shadow" style="padding-top: 100px">Admin Panel</h1>
+
+  <hr class="divider" />
+
+  <div class="container mb-5">
+    <ul class="nav nav-tabs admin-tabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-dashboard" type="button">Dashboard</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-products" type="button">Products</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-categories" type="button">Categories</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-links" type="button">Product Categories</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-users" type="button">Users</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-orders" type="button">Orders</button></li>
+    </ul>
+
+    <div class="tab-content admin-panel text-black">
+      <div class="tab-pane fade show active" id="tab-dashboard">
+        <div class="row gy-3 text-center">
+          <div class="col-6 col-md-3"><div class="card"><div class="card-body"><h6>Users</h6><p class="fs-3 fw-bold mb-0" id="stat-users">0</p></div></div></div>
+          <div class="col-6 col-md-3"><div class="card"><div class="card-body"><h6>Products</h6><p class="fs-3 fw-bold mb-0" id="stat-products">0</p></div></div></div>
+          <div class="col-6 col-md-3"><div class="card"><div class="card-body"><h6>Orders</h6><p class="fs-3 fw-bold mb-0" id="stat-orders-all">0</p></div></div></div>
+          <div class="col-6 col-md-3"><div class="card"><div class="card-body"><h6>Revenue</h6><p class="fs-3 fw-bold mb-0" id="stat-revenue">0.00$</p></div></div></div>
+        </div>
+        <h5 class="mt-4">Products per category</h5>
+        <table class="table" id="stats-table">
+          <thead><tr><th>Category</th><th>Products</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="tab-pane fade" id="tab-products">
+        <button type="button" class="btn btn-success mb-3" id="add-product">Add product</button>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle" id="products-table">
+            <thead><tr><th>#</th><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-categories">
+        <button type="button" class="btn btn-success mb-3" id="add-category">Add category</button>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle" id="categories-table">
+            <thead><tr><th>#</th><th>Name</th><th>Description</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-links">
+        <button type="button" class="btn btn-success mb-3" id="add-link">Put a product into a category</button>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle" id="links-table">
+            <thead><tr><th>#</th><th>Product</th><th>Category</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-users">
+        <button type="button" class="btn btn-success mb-3" id="add-user">Add user</button>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle" id="users-table">
+            <thead><tr><th>#</th><th>Name</th><th>Username</th><th>Email</th><th>Phone</th><th>Role</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-orders">
+        <button type="button" class="btn btn-success mb-3" id="add-order">New order</button>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle" id="admin-orders-table">
+            <thead><tr><th>#</th><th>Customer</th><th>Date</th><th>Total</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="admin-form-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-black">
+        <form id="admin-form" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="admin-form-title"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="admin-form-fields"></div>
+            <div id="admin-form-error" class="alert alert-danger d-none"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="admin-order-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content text-black">
+        <div class="modal-header">
+          <h5 class="modal-title" id="admin-order-title"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="admin-order-form" class="row g-2 align-items-end mb-3" novalidate>
+            <div class="col-12 col-md-5">
+              <label for="admin-order-user" class="form-label">Customer</label>
+              <select id="admin-order-user" class="form-select"></select>
+            </div>
+            <div class="col-12 col-md-5">
+              <label for="admin-order-date" class="form-label">Date</label>
+              <input type="datetime-local" step="1" id="admin-order-date" class="form-control" />
+            </div>
+            <div class="col-12 col-md-2">
+              <button type="submit" class="btn btn-primary w-100">Save</button>
+            </div>
+          </form>
+
+          <table class="table align-middle" id="admin-order-lines">
+            <thead><tr><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="fw-bold text-end" id="admin-order-total"></p>
+
+          <form id="admin-line-form" class="row g-2 align-items-end" novalidate>
+            <div class="col-12 col-md-6">
+              <label for="admin-line-product" class="form-label">Add product</label>
+              <select id="admin-line-product" class="form-select"></select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="admin-line-quantity" class="form-label">Quantity</label>
+              <input type="number" min="1" value="1" id="admin-line-quantity" class="form-control" />
+            </div>
+            <div class="col-6 col-md-3">
+              <button type="submit" class="btn btn-success w-100">Add</button>
+            </div>
+          </form>
+          <div id="admin-order-error" class="alert alert-danger d-none mt-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

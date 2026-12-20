@@ -6,10 +6,11 @@
   "/product": ProductPage,
   "/cart": CartPage,
   "/profile": ProfilePage,
+  "/admin": AdminPage,
 };
 
 const LOGIN_REQUIRED = ["/products", "/product", "/cart", "/profile"];
-const ADMIN_ONLY = [];
+const ADMIN_ONLY = ["/admin"];
 const GUEST_ONLY = ["/signin", "/signup"];
 
 toastr.options = {

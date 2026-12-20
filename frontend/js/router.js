@@ -6,6 +6,7 @@ const routes = {
   "/signup": "views/signup.html",
   "/signin": "views/signin.html",
   "/profile": "views/profile.html",
+  "/admin": "views/admin.html",
 };
 
 async function loadView(route) {
@@ -44,7 +45,7 @@ function handleRoute() {
 }
 
 function setActiveNav(route) {
-  document.querySelectorAll(".nav-link").forEach((anchor) => {
+  document.querySelectorAll(".navbar .nav-link").forEach((anchor) => {
     anchor.classList.toggle(
       "active",
       anchor.getAttribute("href") === `#${route}`,

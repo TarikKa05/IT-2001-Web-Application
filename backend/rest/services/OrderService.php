@@ -80,7 +80,7 @@ class OrderService extends BaseService
 
     public function place_order($user_id, $items, $current_user = null)
     {
-        if ($current_user !== null && $current_user['role'] !== Roles::ADMIN) {
+        if ($current_user !== null && ($current_user['role'] !== Roles::ADMIN || empty($user_id))) {
             $user_id = $current_user['id'];
         }
 

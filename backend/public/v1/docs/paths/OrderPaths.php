@@ -59,7 +59,7 @@ class OrderPaths
         path: '/orders/place',
         tags: ['orders'],
         summary: 'Place an order with its products in one step',
-        description: 'Prices are taken from the database, the stock is checked and lowered, and the order and its products are saved in one transaction. For customers user_id is always taken from the token; only admins may place an order for another user.',
+        description: 'Prices are taken from the database, the stock is checked and lowered, and the order and its products are saved in one transaction. For customers user_id is always taken from the token; admins may send user_id to order for another user, without it the order is their own.',
         requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/PlaceOrderInput')),
         responses: [
             new OA\Response(response: 201, description: 'The new order and its products', content: new OA\JsonContent(ref: '#/components/schemas/OrderWithProducts')),
