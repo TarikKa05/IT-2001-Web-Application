@@ -40,7 +40,9 @@ async function loadView(route) {
 
 function handleRoute() {
   const hash = window.location.hash.replace("#", "");
-  loadView(hash || "/landing");
+  const route = hash || "/landing";
+  if (!App.canOpen(route)) return;
+  loadView(route);
 }
 
 function setActiveNav(route) {

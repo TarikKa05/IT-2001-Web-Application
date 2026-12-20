@@ -1343,3 +1343,21 @@ img {
   margin-bottom: 1rem;
   font-weight: 600;
 }
+
+body.role-guest .user-only,
+body:not(.role-admin) .admin-only,
+body.role-customer .guest-only,
+body.role-admin .guest-only {
+  display: none !important;
+}
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-user-email {
+  color: #fff;
+  font-weight: 600;
+}

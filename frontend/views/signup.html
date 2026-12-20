@@ -6,74 +6,44 @@
           <h3>REGISTRATION</h3>
         </div>
         <div class="card-body">
-          <form id="registrationForm" class="was-validated" novalidate>
-            <div id="userList" class="mb-3"></div>
+          <form id="registrationForm" novalidate>
             <div class="mb-3">
               <label for="name" class="form-label">Name:</label>
-              <input type="text" class="form-control" id="name" required />
-              <div class="invalid-feedback">Please enter your name.</div>
+              <input type="text" class="form-control" id="name" name="name" required />
             </div>
 
             <div class="mb-3">
               <label for="username" class="form-label">Username:</label>
-              <input type="text" class="form-control" id="username" required />
-              <div class="invalid-feedback">Please enter a username.</div>
+              <input type="text" class="form-control" id="username" name="username" required />
             </div>
 
             <div class="mb-3">
               <label for="email" class="form-label">Email:</label>
-              <input type="email" class="form-control" id="email" required />
-              <div class="invalid-feedback">
-                Please enter a valid email address.
-              </div>
+              <input type="email" class="form-control" id="email" name="email" required />
             </div>
 
             <div class="mb-3">
               <label for="password" class="form-label">Password:</label>
-              <input
-                type="password"
-                class="form-control"
-                id="password"
-                required
-              />
-              <div class="invalid-feedback">
-                Password must be between 7 and 15 characters.
-              </div>
+              <input type="password" class="form-control" id="password" name="password" required />
+              <div class="form-text">At least 8 characters, including a letter and a number.</div>
             </div>
 
             <div class="mb-3">
-              <label for="repeatPassword" class="form-label"
-                >Repeat Password:</label
-              >
-              <input
-                type="password"
-                class="form-control"
-                id="repeatPassword"
-                required
-              />
-              <div class="invalid-feedback">Passwords must match.</div>
+              <label for="repeatPassword" class="form-label">Repeat Password:</label>
+              <input type="password" class="form-control" id="repeatPassword" required />
             </div>
 
             <div class="mb-3">
               <label for="phoneNumber" class="form-label">Phone Number:</label>
-              <input
-                type="text"
-                class="form-control"
-                id="phoneNumber"
-                required
-              />
-              <div class="invalid-feedback">
-                Please enter your phone number.
-              </div>
+              <input type="text" class="form-control" id="phoneNumber" name="phone_number" required />
             </div>
 
             <div class="mb-3">
               <label for="birthDate" class="form-label">Date of Birth:</label>
-              <input type="date" class="form-control" id="birthDate" required />
-              <div class="invalid-feedback">
-                Please enter a valid date of birth.
-              </div>
+              <input type="date" class="form-control" id="birthDate" name="date_of_birth" required />
             </div>
+
+            <div id="signup-form-error" class="alert alert-danger d-none"></div>
 
             <button
               type="submit"
@@ -82,6 +52,10 @@
             >
               Submit
             </button>
+
+            <p class="text-center mt-3 mb-0">
+              Already have an account? <a href="#/signin">Sign in</a>
+            </p>
           </form>
         </div>
       </div>
