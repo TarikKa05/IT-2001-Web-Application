@@ -97,9 +97,9 @@ function updateLandingWeatherDisplay(data) {
   if (!weatherDiv) return;
   weatherDiv.innerHTML = `
       <div class="weather-card">
-        <h3>Current Weather in ${data.city ?? "-"}:</h3>
+        <h3>Current Weather in ${Utils.escape(data.city ?? "-")}:</h3>
         <p><b>Temperature:</b> ${data.temperature ?? "-"}&deg;C</p>
-        <p><b>Weather:</b> ${data.description ?? "-"}</p>
+        <p><b>Weather:</b> ${Utils.escape(data.description ?? "-")}</p>
         <p><b>Humidity:</b> ${data.humidity ?? "-"}%</p>
         <p><b>Wind Speed:</b> ${data.wind_speed ?? "-"} m/s</p>
       </div>
@@ -121,22 +121,17 @@ window.getLocation = function () {
   );
 };
 
-window.fetchWeatherData = async function (city) {
+window.fetchWeatherData = function (city) {
   const weatherDiv = document.getElementById("weather");
   if (!weatherDiv) return;
 
-  const apiUrl = `../backend/weather/current?city=${encodeURIComponent(city)}`;
-
-  try {
-    const response = await fetch(apiUrl);
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.error ?? "Failed to fetch weather data");
-    }
-    updateLandingWeatherDisplay(data);
-  } catch (error) {
-    weatherDiv.innerHTML = `<p class="text-danger">Error fetching weather data: ${error.message}</p>`;
-  }
+  RestClient.get(
+    "weather/current?city=" + encodeURIComponent(city || ""),
+    updateLandingWeatherDisplay,
+    function (message) {
+      weatherDiv.innerHTML = `<p class="text-danger">${Utils.escape(message)}</p>`;
+    },
+  );
 };
 
 const LandingPage = {

@@ -47,7 +47,10 @@
           </div>
         </div>
         <button onclick="getLocation()" class="btn btn-success mt-3">Check Your Coordinates</button>
-        <button onclick="fetchWeatherData('Sarajevo')" class="btn btn-primary mt-3">Check Your Weather</button>
+        <div class="d-flex justify-content-center mt-3">
+          <input type="text" id="weather-city" class="form-control" value="Sarajevo" style="max-width: 220px" aria-label="City" />
+        </div>
+        <button onclick="fetchWeatherData($('#weather-city').val())" class="btn btn-primary mt-3">Check Your Weather</button>
         <p id="location"></p>
         <div id="weather" class="mt-3"></div>
         <article class="sameSubTexts">You can always find us using <a
