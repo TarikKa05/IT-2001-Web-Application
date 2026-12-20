@@ -12,6 +12,8 @@ require_once __DIR__ . '/rest/services/AuthService.php';
 
 require_once __DIR__ . '/middleware/AuthMiddleware.php';
 require_once __DIR__ . '/middleware/RoleMiddleware.php';
+require_once __DIR__ . '/middleware/RequestLogMiddleware.php';
+require_once __DIR__ . '/middleware/ErrorMiddleware.php';
 require_once __DIR__ . '/utils/Roles.php';
 
 Flight::register('user_service', 'UserService');
@@ -23,35 +25,14 @@ Flight::register('order_product_service', 'OrderProductService');
 Flight::register('weather_service', 'WeatherService');
 Flight::register('auth_service', 'AuthService');
 
-Flight::map('error', function (Throwable $e) {
-    if ($e instanceof HttpException) {
-        $status = $e->get_status();
-        $message = $e->getMessage();
-    } else {
-        $status = 500;
-        $message = 'Something went wrong on the server. Please try again later.';
-        error_log($e);
-    }
-
-    Flight::response()
-        ->clearBody()
-        ->status($status)
-        ->header('Content-Type', 'application/json')
-        ->write(json_encode(['status' => $status, 'error' => $message]))
-        ->send();
+$request_logger = new RequestLogMiddleware();
+Flight::before('start', function () use ($request_logger) {
+    $request_logger->before();
 });
 
-Flight::map('notFound', function () {
-    $method = Flight::request()->method;
-    $url = strtok(Flight::request()->url, '?');
-
-    Flight::response()
-        ->clearBody()
-        ->status(404)
-        ->header('Content-Type', 'application/json')
-        ->write(json_encode(['status' => 404, 'error' => "Endpoint $method $url does not exist."]))
-        ->send();
-});
+$error_handler = new ErrorMiddleware();
+Flight::map('error', [$error_handler, 'handle']);
+Flight::map('notFound', [$error_handler, 'not_found']);
 
 Flight::route('GET /', function () {
     Flight::json(['app' => 'Gym Club API', 'message' => 'The backend is running.']);
