@@ -6,6 +6,7 @@ class WeatherPaths
     #[OA\Get(
         path: '/weather/current',
         tags: ['weather'],
+        security: [],
         summary: 'Current weather for a city (OpenWeatherMap)',
         parameters: [
             new OA\Parameter(

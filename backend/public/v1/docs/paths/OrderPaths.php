@@ -9,7 +9,8 @@ class OrderPaths
         summary: 'List all orders',
         responses: [
             new OA\Response(response: 200, description: 'All orders',
-                content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Order')))
+                content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Order'))),
+            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
     public function getOrders() {}
@@ -23,6 +24,7 @@ class OrderPaths
         ],
         responses: [
             new OA\Response(response: 200, description: 'The order and its products', content: new OA\JsonContent(ref: '#/components/schemas/OrderWithProducts')),
+            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 404, description: 'Order not found', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
@@ -35,7 +37,8 @@ class OrderPaths
         requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/OrderInput')),
         responses: [
             new OA\Response(response: 201, description: 'The new order', content: new OA\JsonContent(ref: '#/components/schemas/Order')),
-            new OA\Response(response: 400, description: 'Invalid data or the user does not exist', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
+            new OA\Response(response: 400, description: 'Invalid data or the user does not exist', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
     public function postOrders() {}
@@ -48,7 +51,8 @@ class OrderPaths
         requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/PlaceOrderInput')),
         responses: [
             new OA\Response(response: 201, description: 'The new order and its products', content: new OA\JsonContent(ref: '#/components/schemas/OrderWithProducts')),
-            new OA\Response(response: 400, description: 'Invalid data, a product does not exist or is not available, or not enough stock', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
+            new OA\Response(response: 400, description: 'Invalid data, a product does not exist or is not available, or not enough stock', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
     public function postOrdersPlace() {}
@@ -64,6 +68,7 @@ class OrderPaths
         responses: [
             new OA\Response(response: 200, description: 'The updated order', content: new OA\JsonContent(ref: '#/components/schemas/Order')),
             new OA\Response(response: 400, description: 'Invalid data or the user does not exist', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 404, description: 'Order not found', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
@@ -78,6 +83,7 @@ class OrderPaths
         ],
         responses: [
             new OA\Response(response: 200, description: 'Order deleted', content: new OA\JsonContent(ref: '#/components/schemas/Message')),
+            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 404, description: 'Order not found', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
@@ -93,6 +99,7 @@ class OrderPaths
         responses: [
             new OA\Response(response: 200, description: 'The products of the order with their names',
                 content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/OrderProduct'))),
+            new OA\Response(response: 401, description: 'Missing, invalid or expired token', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 404, description: 'Order not found', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
         ]
     )]
