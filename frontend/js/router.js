@@ -1,13 +1,12 @@
 const routes = {
   "/landing": "views/landing.html",
   "/products": "views/products.html",
-  "/creatine": "views/creatine.html",
-  "/omega3": "views/omega3.html",
-  "/whey": "views/whey.html",
+  "/product": "views/product.html",
   "/cart": "views/cart.html",
   "/signup": "views/signup.html",
   "/signin": "views/signin.html",
   "/profile": "views/profile.html",
+  "/admin": "views/admin.html",
 };
 
 async function loadView(route) {
@@ -39,12 +38,14 @@ async function loadView(route) {
 }
 
 function handleRoute() {
-  const hash = window.location.hash.replace("#", "");
-  loadView(hash || "/landing");
+  const hash = window.location.hash.replace("#", "").split("?")[0];
+  const route = hash || "/landing";
+  if (!App.canOpen(route)) return;
+  loadView(route);
 }
 
 function setActiveNav(route) {
-  document.querySelectorAll(".nav-link").forEach((anchor) => {
+  document.querySelectorAll(".navbar .nav-link").forEach((anchor) => {
     anchor.classList.toggle(
       "active",
       anchor.getAttribute("href") === `#${route}`,

@@ -88,11 +88,15 @@ class OrderProductService extends BaseService
         }
     }
 
-    public function get_by_order($order_id)
+    public function get_by_order($order_id, $current_user = null)
     {
         Validator::integer($order_id, 'order_id', 1);
-        if (!$this->order_dao->get_by_id($order_id)) {
+        $order = $this->order_dao->get_by_id($order_id);
+        if (!$order) {
             throw new NotFoundException("Order not found.");
+        }
+        if ($current_user !== null && $current_user['role'] !== Roles::ADMIN && (int) $order['user_id'] !== (int) $current_user['id']) {
+            throw new ForbiddenException("You can only access your own orders.");
         }
         return $this->dao->get_by_order($order_id);
     }

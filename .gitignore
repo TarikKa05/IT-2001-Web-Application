@@ -1,5 +1,6 @@
 # Logs
-backend/logs/
+backend/logs/*
+!backend/logs/.gitkeep
 
 # Dependencies / vendor
 backend/vendor/

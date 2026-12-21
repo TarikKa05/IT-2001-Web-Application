@@ -8,6 +8,8 @@ use OpenApi\Attributes as OA;
     contact: new OA\Contact(name: 'Tarik Korman')
 )]
 #[OA\Server(url: API_BASE_URL, description: 'This server')]
+#[OA\SecurityScheme(securityScheme: 'bearerAuth', type: 'http', scheme: 'bearer', bearerFormat: 'JWT')]
+#[OA\OpenApi(security: [['bearerAuth' => []]])]
 #[OA\Schema(
     schema: 'Error',
     properties: [
@@ -42,6 +44,33 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: 'phone_number', type: 'string', example: '060000000'),
         new OA\Property(property: 'date_of_birth', type: 'string', format: 'date', example: '2000-01-01'),
         new OA\Property(property: 'role', type: 'string', example: 'customer')
+    ]
+)]
+#[OA\Schema(
+    schema: 'RegisterInput',
+    required: ['name', 'username', 'email', 'password', 'phone_number', 'date_of_birth'],
+    properties: [
+        new OA\Property(property: 'name', type: 'string', example: 'Lejla Begic'),
+        new OA\Property(property: 'username', type: 'string', example: 'lejlab'),
+        new OA\Property(property: 'email', type: 'string', format: 'email', example: 'lejla@gymclub.ba'),
+        new OA\Property(property: 'password', type: 'string', format: 'password', example: 'Secret123'),
+        new OA\Property(property: 'phone_number', type: 'string', example: '062123456'),
+        new OA\Property(property: 'date_of_birth', type: 'string', format: 'date', example: '2002-04-15')
+    ]
+)]
+#[OA\Schema(
+    schema: 'LoginInput',
+    required: ['email', 'password'],
+    properties: [
+        new OA\Property(property: 'email', type: 'string', format: 'email', example: 'tarik@gymclub.ba'),
+        new OA\Property(property: 'password', type: 'string', format: 'password', example: 'tarik123')
+    ]
+)]
+#[OA\Schema(
+    schema: 'AuthResponse',
+    properties: [
+        new OA\Property(property: 'user', ref: '#/components/schemas/User'),
+        new OA\Property(property: 'token', type: 'string', example: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...')
     ]
 )]
 #[OA\Schema(

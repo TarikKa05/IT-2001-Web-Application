@@ -44,9 +44,12 @@ class UserService extends BaseService
         return $this->dao->get_by_id($id);
     }
 
-    public function delete($id)
+    public function delete($id, $current_user = null)
     {
         $this->get_by_id($id);
+        if ($current_user !== null && (int) $current_user['id'] === (int) $id) {
+            throw new ValidationException("You cannot delete your own account.");
+        }
         $orders = $this->order_dao->count_by_user($id);
         if ($orders > 0) {
             throw new ValidationException("This user still has $orders order(s) and cannot be deleted.");

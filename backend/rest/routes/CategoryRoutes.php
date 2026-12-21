@@ -13,18 +13,23 @@ Flight::route('GET /categories/@id:[0-9]+', function ($id) {
 
 Flight::route('POST /categories', function () {
     $data = Flight::request()->data->getData();
-    Flight::json(Flight::category_service()->add($data), 201);
-});
+    $category = Flight::category_service()->add($data);
+    Logger::info("CATEGORY CREATED id={$category['id']} user=" . Flight::get('user')['id']);
+    Flight::json($category, 201);
+})->addMiddleware(new RoleMiddleware([Roles::ADMIN]));
 
 Flight::route('PUT /categories/@id:[0-9]+', function ($id) {
     $data = Flight::request()->data->getData();
-    Flight::json(Flight::category_service()->update($data, $id));
-});
+    $category = Flight::category_service()->update($data, $id);
+    Logger::info("CATEGORY UPDATED id=$id user=" . Flight::get('user')['id']);
+    Flight::json($category);
+})->addMiddleware(new RoleMiddleware([Roles::ADMIN]));
 
 Flight::route('DELETE /categories/@id:[0-9]+', function ($id) {
     Flight::category_service()->delete($id);
+    Logger::info("CATEGORY DELETED id=$id user=" . Flight::get('user')['id']);
     Flight::json(['message' => 'Category deleted.']);
-});
+})->addMiddleware(new RoleMiddleware([Roles::ADMIN]));
 
 Flight::route('GET /categories/@id:[0-9]+/products', function ($id) {
     Flight::json(Flight::product_service()->get_by_category($id));

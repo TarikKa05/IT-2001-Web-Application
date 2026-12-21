@@ -8,9 +8,13 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body class="light">
+  <body class="light role-guest">
     <header>
       <nav class="navbar navbar-expand-lg navbar-custom">
         <button
@@ -26,17 +30,26 @@
             <li class="nav-item">
               <a class="nav-link" href="#/landing">Home</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item user-only">
               <a class="nav-link" href="#/products">Products</a>
             </li>
-            <li class="nav-item"><a class="nav-link" href="#/cart">Cart</a></li>
-            <li class="nav-item">
+            <li class="nav-item user-only">
+              <a class="nav-link" href="#/cart">Cart <span id="cart-count" class="badge bg-danger d-none">0</span></a>
+            </li>
+            <li class="nav-item user-only">
               <a class="nav-link" href="#/profile">Profile</a>
             </li>
+            <li class="nav-item admin-only">
+              <a class="nav-link" href="#/admin">Admin</a>
+            </li>
           </ul>
-          <div class="auth-actions">
+          <div class="auth-actions guest-only">
             <a class="btn outline" href="#/signin">Sign In</a>
             <a class="btn solid" href="#/signup">Sign Up</a>
+          </div>
+          <div class="auth-actions user-only">
+            <span id="nav-user-email" class="nav-user-email"></span>
+            <a id="logout-btn" class="btn outline" href="#/signin">Logout</a>
           </div>
         </div>
       </nav>
@@ -82,9 +95,23 @@
       </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"></script>
 
+    <script src="./js/config.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/rest-client.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/cart.js"></script>
+    <script src="./js/pages/landing-page.js"></script>
+    <script src="./js/pages/signin-page.js"></script>
+    <script src="./js/pages/signup-page.js"></script>
+    <script src="./js/pages/products-page.js"></script>
+    <script src="./js/pages/product-page.js"></script>
+    <script src="./js/pages/cart-page.js"></script>
+    <script src="./js/pages/profile-page.js"></script>
+    <script src="./js/pages/admin-page.js"></script>
     <script src="./js/app.js"></script>
     <script src="./js/router.js"></script>
   </body>
